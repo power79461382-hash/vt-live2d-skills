@@ -1,4 +1,4 @@
 interface:
   display_name: "VT｜Live2D 驗收與交付"
-  short_description: "檢查 VTS 正式包、比對同輸入的全身動作，分清模擬和真人面捕證據"
-  default_prompt: "用 $vt-live2d-qa 唯讀檢查現有正式包，和上一版比較面捕連動，列出通過與未測項目。"
+  short_description: "驗收單圖生成與既有 VTS 模型，查網格、面捕接線、物理和原圖差異"
+  default_prompt: "用 $vt-live2d-qa 唯讀驗收指定模型，核對 ZIP、來源與動態預覽，分開報告離線、隔離 VTS 和真人面捕結果。"

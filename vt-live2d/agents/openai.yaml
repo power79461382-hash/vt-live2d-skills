@@ -1,4 +1,4 @@
 interface:
-  display_name: "VT｜Live2D 製作與修正"
-  short_description: "接手全身 Live2D 角色，修正臉型、嘴形、髮絲與自然面捕連動"
-  default_prompt: "用 $vt-live2d 接手目前角色，找出不自然的部位並在新版修正，保留上一版。"
+  display_name: "VT｜單張立繪轉 Live2D"
+  short_description: "一張圖自動拆件、補繪、建模及設定面捕，輸出可載入 VTube Studio 的模型包"
+  default_prompt: "用 $vt-live2d 把附上的單張角色立繪製成 VTube Studio 模型，保留畫風，以真人面捕帶動表情和身體。檢查動態後交付 ZIP 和預覽。"

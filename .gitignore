@@ -23,3 +23,27 @@
 !/vt-live2d/references/performance.md
 !/vt-live2d/references/production.md
 !/vt-live2d/scripts/brief.py
+
+# OnePic runtime builder, second audit and public regression harness.
+!/tests/
+!/tests/test_onepic.py
+!/tools/
+!/tools/package_skills.py
+!/vt-live2d/scripts/onepic/
+!/vt-live2d/references/onepic.md
+!/vt-live2d-qa/references/onepic.md
+!/vt-live2d/scripts/make_vts.py
+!/vt-live2d-qa/scripts/audit_onepic.py
+!/vt-live2d/scripts/onepic/__init__.py
+!/vt-live2d/scripts/onepic/core.py
+!/vt-live2d/scripts/onepic/features.py
+!/vt-live2d/scripts/onepic/inputs.py
+!/vt-live2d/scripts/onepic/layers.py
+!/vt-live2d/scripts/onepic/moc.py
+!/vt-live2d/scripts/onepic/motion.py
+!/vt-live2d/scripts/onepic/package.py
+!/vt-live2d/scripts/onepic/parsing.py
+!/vt-live2d/scripts/onepic/qa.py
+!/vt-live2d/scripts/onepic/render.py
+!/vt-live2d/scripts/onepic/rigging.py
+!/vt-live2d/scripts/onepic/smoke.py

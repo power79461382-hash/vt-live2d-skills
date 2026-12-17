@@ -1,43 +1,75 @@
 # VT Live2D Skills
 
-用於 Codex 的兩個繁體中文技能：接手與修正 Live2D 全身模型，以及驗收 VTube Studio 的模型包和面捕連動。**這是技能包，不是可直接匯入 VTube Studio 的模型。**
+**給一張角色立繪，製作可供 VTube Studio 載入的模型。** OnePic 1.0 在本機自動去背、拆件、補繪遮擋區、建立網格與變形器、寫出新的 `.moc3`、設定面捕與物理，並交付模型 ZIP、檢查報告與動態預覽。不是把圖片套進另一個角色，也不靠快捷鍵播放動作。
 
-| 技能 | 用途 |
-|---|---|
-| [`$vt-live2d`](vt-live2d/SKILL.md) | 找到正式版；診斷臉型、眼口、髮絲、胸前衣料及全身跟隨。參考影片的動作，保留角色原貌。 |
-| [`$vt-live2d-qa`](vt-live2d-qa/SKILL.md) | 唯讀查驗 ZIP、貼圖、面捕與物理接線；在相容工作區重播相同輸入，找出換向、遮擋等回歸。 |
+[下載兩個 Skills](./VT-Live2D-Skills.zip?raw=1) · [單圖製作指南](vt-live2d/references/onepic.md) · [模型驗收指南](vt-live2d-qa/references/onepic.md)
 
-## 安裝
+> 下載的是工具，不是角色。適合單人、偏正面、睜眼、閉嘴或自然微笑的日系立繪。全身圖可做全身連動，半身圖不自動補出圖外的腿。運行包不是 Cubism Editor 的 `.cmo3` 工程；人物轉動範圍和補繪品質受原圖限制。
 
-1. 下載 [VT-Live2D-Skills.zip](./VT-Live2D-Skills.zip?raw=1) 並解壓縮。已下載整個儲存庫時，也可以直接使用其中兩個技能資料夾。
-2. 把 `vt-live2d` 和 `vt-live2d-qa` 放進 Codex 的使用者技能目錄。Windows 預設是 `%USERPROFILE%\.codex\skills`；若自訂 `CODEX_HOME`，則使用它底下的 `skills`。已安裝同名技能時先比較差異，避免覆蓋自己的修改。
-3. 確認兩個資料夾都直接包含 `SKILL.md`，在專案目錄開啟新的 Codex 對話。下列範例是給 Codex 的訊息，不是 PowerShell 指令。
+## 用 Codex 製作
 
-## 直接使用
+1. 解壓縮 [VT-Live2D-Skills.zip](./VT-Live2D-Skills.zip?raw=1)，將 `vt-live2d` 與 `vt-live2d-qa` 兩個資料夾放進 `%USERPROFILE%\.codex\skills`。若有自訂 `CODEX_HOME`，則使用底下的 `skills`。確認兩個資料夾內各自有 `SKILL.md`；已有同名技能，先比較差異。
+2. 在 Windows 安裝 [uv](https://docs.astral.sh/uv/getting-started/installation/) 和 Steam 版 VTube Studio。需要可使用的 OpenGL 3.3 繪圖環境。首次執行會建立 Python 3.12 環境並下載套件及所需權重（全部權重約 1.52 GB）。圖片本機處理，不需要外部推論 API 金鑰。
+3. 另開 Codex 對話、附上一張立繪，輸入：
 
-**接著製作**
-> `$vt-live2d 從目前正式版接著做，修正轉頭時髮絲穿臉的問題。保留角色原貌，再用相同動作驗收。`
+> `$vt-live2d 用這張立繪自動拆件、補繪、建模和設定面捕。保留原角色，審核眼口、轉頭、髮絲和身體連動，交付 VTube Studio 模型 ZIP 和預覽。`
 
-**只檢查、不改檔**
-> `$vt-live2d-qa 比較目前正式版與它的上一版，加測快速換向，列出有問題的部位、失敗幀和未測項目。`
+## 不用 Codex 也能跑
 
-**換新角色**
-> `$vt-live2d 用我附的新角色圖開始。先檢查分層與遮擋，再規劃轉頭、眨眼、說話及上半身試動，不要套用舊版座標。`
-
-## 工具與適用範圍
-
-- [brief.py](vt-live2d/scripts/brief.py) 以版本指標、交付記錄和 SHA-256 確認正式包及父版，不以日期猜測。
-- [audit_vts.py](vt-live2d-qa/scripts/audit_vts.py) 僅需 Python 3.8+ 標準庫。預設查核 VT-fullbody 系列；其他單設定模型可用 `--layout-only` 初查主要資產參照，不能當成完整驗收。
-- [motion_probe.py](vt-live2d-qa/scripts/motion_probe.py) 要求可信的原 VT 工作區、歷史工具和基準檔、Live2D Core 及繪圖環境。`--pixels` 會查眼口、髮際及曾遇過的換向問題；`--stress` 擴至 32 組換向。離線重播、隔離 VTS 回讀和本人面捕是不同證據。
-
-這份備份不含角色模型、貼圖、測試錄影、個人 VTS 設定或第三方執行環境。文件中的 `D:\VT` 是原工作區範例，v035 是已記錄的案例，不代表下一次一定使用這一版。
-
-## 備份核對
-
-兩個技能共 11 個原始檔，與隨附 ZIP 逐位元組相符。若修改技能，請同步更新 ZIP 與下列雜湊。
+在本儲存庫根目錄開 PowerShell。將圖片和輸出父目錄換成自己的路徑：
 
 ```powershell
+$art = 'D:\Art\角色立繪.png'
+uv run --no-project --script .\vt-live2d\scripts\make_vts.py "$art" --out 'D:\Art\Results' | Tee-Object -Variable buildLog
+if ($LASTEXITCODE -ne 0) { throw '製作未完成，請看上方錯誤；不要拿上一包當成果。' }
+$zip = ($buildLog[-1] | ConvertFrom-Json).zip
+```
+
+- 預設自動尋找本機已安裝的 Cubism Core，不需要其他角色模型。`--fetch` 可預先下載並驗證權重；`--offline` 只用已快取的權重。完整離線方式、顯示環境及來源見[執行說明](vt-live2d/references/onepic.md)。
+- 若要讓本次交付額外通過實機讀入，確認 VTS 已關閉並在命令尾端加 `--test-vts`。這是可選的 Windows 隔離測試，不會關閉正在使用的 VTS。預設只用 Core 讀回和渲染。
+- 以最後一行 JSON 的 `zip` 和 `report` 為準。重跑另建交付目錄，不會蓋掉舊版。驗證失敗不出新 ZIP。
+
+| 產物 | 用途 |
+|---|---|
+| `OnePic-*.zip` | 角色運行包：`.moc3`、圖集、圖示、模型參照、參數表、物理與 VTS 面捕設定 |
+| `design/` | 獨立 PNG 圖層、補繪底圖、分區及定位資訊 |
+| `review/` | 6.4 秒 MP4 與測試參數、九格表情、全身和三色背景檢查圖。影片使用合成輸入，不放進模型包 |
+| `report.json` | 來源和輸出 SHA-256、網格與姿勢測試、實機測試狀態 |
+
+**使用角色包**：把 `OnePic-*.zip` 解壓後的同名模型目錄放入 `VTube Studio_Data\StreamingAssets\Live2DModels`，再選擇模型、開啟自己的追蹤裝置並校正。參閱 [VTS 模型匯入](https://github.com/DenchiSoft/VTubeStudio/wiki/Loading-your-own-Models)。肩頸、腰胯、髮尾、衣料與下擺的動作來自臉部角度、位置及物理，並不是全身或手指動捕。
+
+## 如何驗收
+
+```powershell
+# 接續上方的 PowerShell。若另開視窗，先把 $zip 和 $art 設為模型包及原圖的實際路徑。
+$report = Join-Path (Split-Path -Parent $zip) 'report.json'
+python -B -X utf8 .\vt-live2d-qa\scripts\audit_onepic.py "$zip" --report "$report" --source "$art" --evidence
+```
+
+單有 ZIP 時省略所有選項。檢查器只用 Python 3.8+ 標準庫，不在陌生的 ZIP 上執行原生程式。`ONEPIC_STATIC_OK`、Core 重繪、隔離 VTS 載入和真人面捕是四種不同的證據。
+
+### 1.0 發行前的本機實測
+
+| 項目 | 結果 |
+|---|---|
+| 單圖轉模型 | 四張全身、兩張半身，涵蓋透明、純色及場景背景，六包均通過來源、交付檔、報告與證據核對。從技能 ZIP 重新安裝後只給一張立繪再跑，受測模型 ZIP 的 SHA-256 與原驗收包一致。 |
+| 動態與遮擋 | Core 重繪 1,584 個檢查姿勢、144 個反向接縫測試。檢查範圍內沒有新增內部透明洞，不代表外輪廓必然完美。 |
+| Windows VTube Studio 1.35.10 | 六包均隔離載入。另選一包做 12 輪數值回讀：原包靜止一輪，副本替換校正輸入 11 輪。4,001 幀覆蓋 25 個參數，低幅開口只影響開口軸。回讀實驗不屬於一般 `--test-vts` 的載入測試。 |
+| 不合格輸入 | 動畫、多臉、臉太小、空白及全透明共五例均未產出 ZIP。 |
+
+**測試邊界**：只代表受測樣本。沒有以真人攝影機驗收，數值重播不是 VTS 視窗錄影。私人立繪、模型、影片、個人設定、Core 和 AI 權重均未納入儲存庫。
+
+## 既有角色與測試
+
+- [`$vt-live2d`](vt-live2d/SKILL.md) 也能接續既有角色。歷史 VT-fullbody 工作區用 [brief.py](vt-live2d/scripts/brief.py) 讀交付紀錄和雜湊以確認版本，不以檔案日期推算。
+- [`$vt-live2d-qa`](vt-live2d-qa/SKILL.md) 可檢查 ZIP、比對同輸入動作。OnePic 用 [audit_onepic.py](vt-live2d-qa/scripts/audit_onepic.py)，原 VT-fullbody 系列保留 [audit_vts.py](vt-live2d-qa/scripts/audit_vts.py) 和 [motion_probe.py](vt-live2d-qa/scripts/motion_probe.py)。其他單模型包只能用 `audit_vts.py --layout-only` 初查參照。歷史工具需要對應原專案；單圖工具不需要 `D:\VT`。
+- [公開回歸測試](tests/test_onepic.py) 使用合成幾何資料。若有自己的交付批次，設定 `ONEPIC_TEST_ROOT` 便可比對報告及成員；另設 `ONEPIC_REQUIRE_VTS=1` 要求每包具備隔離測試記錄。
+- [打包工具](tools/package_skills.py) 只採指定的 28 個技能檔案。修改後用 `--write` 重建 ZIP 並更新下方雜湊。
+
+```powershell
+uv run --no-project --script .\tests\test_onepic.py
+python -B .\tools\package_skills.py
 Get-FileHash -Algorithm SHA256 -LiteralPath .\VT-Live2D-Skills.zip
 ```
 
-SHA-256：`2999630CCBFB71754EE6D5A908CD6FEFC81826BD8DCA3DBE07BB54DB44C10BE5`
+SHA-256：`C058C9D253182A94E215CC54668275E47B61827D8405455EFE3A12828CECC0FF`

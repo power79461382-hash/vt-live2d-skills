@@ -1,13 +1,25 @@
 ---
 name: vt-live2d-qa
-description: 唯讀驗收、找出回歸或比較 Live2D／VTube Studio 的模型包與面捕動作。適用「檢查這份 VTS ZIP」「對比兩版」「動作還像機器人嗎」「髮絲有沒有穿臉」「真人測過嗎」「交付前審核」。特別適合 D:\VT 的 VT-fullbody 系列；要製作或直接修改請由 vt-live2d 主導。
+description: 唯讀驗收 Live2D／VTube Studio 模型包、單張立繪生成的 OnePic 模型及其來源圖、面捕接線、物理、動態證據。適用驗包、視覺審核、找回歸、比較兩版或確認真人面捕驗收範圍。保留 VT-fullbody 專案驗收；製作或修改由 vt-live2d 主導。
 ---
 
 # VT｜Live2D 驗收與交付
 
 先說哪一包、哪個症狀、比較哪兩版、能驗到哪一層。只審核就不改模型、安裝設定、原始證據或裝置狀態。修改任務用 `$vt-live2d`，修好再回這裡重跑。查有 `.codegraph` 的專案程式前先用 `codegraph_explore`；沒有索引就跳過。
 
-## 找正式版，再挑測試
+## 單張立繪產物：OnePic 專用
+
+對 `OnePic-*.zip` 使用下列專用檢查，不跑歷史專案的 `brief.py` 或 `motion_probe.py`，更不能以 `--layout-only` 代替。收到指定包就只讀指定包。
+
+```powershell
+$base = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME\.codex" }
+$qa = Join-Path $base 'skills\vt-live2d-qa'
+python -B -X utf8 "$qa\scripts\audit_onepic.py" "$zip" --report "$report" --source "$art" --evidence
+```
+
+`$zip`、`$report` 為製作指令回傳路徑；`$art` 為原圖。只有 ZIP 就省略後三個選項。`ONEPIC_STATIC_OK` 不代表應用程式或攝影機通過。再依 [OnePic 驗收](references/onepic.md) 查相同雜湊的分層與動態結果，按實際證據標明哪一層通過。失敗要指出部件、幀號及可重現動作，回交製作端。
+
+## VT-fullbody：找正式版，再挑測試
 
 這兩個技能一起安裝時，在 PowerShell 執行以下命令。若是手動解壓，將 `$qa` 和 `$brief` 指到實際技能目錄。只收到指定 ZIP 時直接檢查該路徑，不必找舊版。
 
@@ -21,7 +33,7 @@ if ($LASTEXITCODE -ne 0 -or !$b.current) { throw "先核對正式版：$($b.erro
 python -B -X utf8 "$qa\scripts\audit_vts.py" $b.archive --delivery
 ```
 
-- **只驗 ZIP**：`audit_vts.py` 接受 ZIP 路徑，不是版號。沒有正式清單或散檔就省略 `--delivery`；旁邊已有清單仍會核對。需要比較時加 `--against` 和另一個 ZIP，兩包使用同樣規格。其他角色只能用 `--layout-only` 核對單一設定與主要資產，不可用它掩蓋本系列的驗收失敗。
+- **只驗 ZIP**：`audit_vts.py` 接受 ZIP 路徑，不是版號。沒有正式清單或散檔就省略 `--delivery`；旁邊已有清單仍會核對。需要比較時加 `--against` 和另一個 ZIP，兩包使用同樣規格。非 OnePic 的其他角色只能用 `--layout-only` 核對單一設定與主要資產，不可用它掩蓋本系列的驗收失敗。
 - **查自然度或退版問題**：先通過嚴格靜態檢查。只在可信的原專案執行 `motion_probe.py`；它會匯入既有工具與原生 Core，不是通用 ZIP 檢視器。已交付的父版由 `parent` 雜湊確認，不自行推算。檢查新候選時用候選 ZIP 作第一個參數、`$b.archive` 作對照，不能只測舊版。
 
 ```powershell

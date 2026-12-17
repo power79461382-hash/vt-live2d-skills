@@ -2,6 +2,8 @@
 
 ## 1. 哪一包？誰在驅動？
 
+- 如果是由單圖工具生成的 OnePic ZIP，請走 [單圖專用驗收](onepic.md)；以下正式清單和版本條件只針對原有 VT-fullbody 系列。
+
 - 在 `D:\VT`，核對 `STATUS.md`、`README.md`、`model` 和 `evidence/full-vNNN/{published,handoff}.json`。優先用配套 `brief.py --json`：`archive` 是指定包，`current` 是不是目前版，`parent_archive` 是依父包 SHA-256 找到的實檔；不是自動選小一號。若缺少上一包，先做單版檢查。候選要另給完整路徑和雜湊。
 - `audit_vts.py` 僅用 Python 3.8+ 標準庫，讀 ZIP 不解壓到磁碟。限制 4,096 個成員、封包和總解壓大小各 512 MiB。檢查路徑、重名、CRC、主要引用、PNG 區塊、MOC3 標頭；非完整解碼器或安全證明。`--layout-only` 只驗一個 VTS 設定及其主要資產，不驗動作、表情與物理接線。
 - 嚴格模式對應 v033–v035 的 VT-fullbody 架構：單一同名資料夾、9 檔、3 張貼圖、無熱鍵／待機／動作／自動眼口或平移。沿 14 個面捕來源追 27 個映射、79 個次級目的地，核對 CDI 宣告、物理鏈順序、權重、來源集合與 14 個停用參數。`--json` 的 `current.graph` 可追到每個參數的最上游來源。這不是 MOC 內實際綁定證明。若刻意新增通道、換規格，列差異並另訂檢查，不能說模型一定壞了或把簡查當通過。
