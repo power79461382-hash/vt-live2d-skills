@@ -1,0 +1,4 @@
+interface:
+  display_name: "VT｜Live2D 驗收與交付"
+  short_description: "檢查 VTS 正式包、比對同輸入的全身動作，分清模擬和真人面捕證據"
+  default_prompt: "用 $vt-live2d-qa 唯讀檢查現有正式包，和上一版比較面捕連動，列出通過與未測項目。"

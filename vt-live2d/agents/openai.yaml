@@ -1,0 +1,4 @@
+interface:
+  display_name: "VT｜Live2D 製作與修正"
+  short_description: "接手全身 Live2D 角色，修正臉型、嘴形、髮絲與自然面捕連動"
+  default_prompt: "用 $vt-live2d 接手目前角色，找出不自然的部位並在新版修正，保留上一版。"

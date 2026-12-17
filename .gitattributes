@@ -1,0 +1,5 @@
+# Preserve the exact installed bytes, including line endings of the UI metadata.
+* text=auto eol=lf
+vt-live2d/** -text
+vt-live2d-qa/** -text
+*.zip binary

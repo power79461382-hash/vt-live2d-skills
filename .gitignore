@@ -1,0 +1,25 @@
+# Backup allowlist: keep project assets and local settings out of Git.
+*
+!/vt-live2d-qa/
+!/vt-live2d-qa/agents/
+!/vt-live2d-qa/references/
+!/vt-live2d-qa/scripts/
+!/vt-live2d/
+!/vt-live2d/agents/
+!/vt-live2d/references/
+!/vt-live2d/scripts/
+!/.gitattributes
+!/.gitignore
+!/README.md
+!/VT-Live2D-Skills.zip
+!/vt-live2d-qa/SKILL.md
+!/vt-live2d-qa/agents/openai.yaml
+!/vt-live2d-qa/references/v035.md
+!/vt-live2d-qa/references/validation.md
+!/vt-live2d-qa/scripts/audit_vts.py
+!/vt-live2d-qa/scripts/motion_probe.py
+!/vt-live2d/SKILL.md
+!/vt-live2d/agents/openai.yaml
+!/vt-live2d/references/performance.md
+!/vt-live2d/references/production.md
+!/vt-live2d/scripts/brief.py
