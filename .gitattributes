@@ -3,3 +3,4 @@
 vt-live2d/** -text
 vt-live2d-qa/** -text
 *.zip binary
+docs/images/**/*.png binary

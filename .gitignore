@@ -47,3 +47,21 @@
 !/vt-live2d/scripts/onepic/render.py
 !/vt-live2d/scripts/onepic/rigging.py
 !/vt-live2d/scripts/onepic/smoke.py
+
+# Publish only independently designed demo outputs. No private models or derivatives.
+# Keep originals, layers, video, model ZIPs and settings local.
+!/docs/
+!/docs/images/
+!/docs/images/icons/
+!/docs/GALLERY.md
+!/docs/TUTORIAL.md
+!/docs/images/icons/engineer.png
+!/docs/images/icons/forest.png
+!/docs/images/icons/bookseller.png
+!/docs/images/icons/navigator.png
+!/docs/images/icons/astronomer.png
+!/docs/images/icons/rescue.png
+!/docs/images/pose-board.png
+!/docs/images/expressions.png
+!/docs/images/body.png
+!/docs/images/hair-check.png
